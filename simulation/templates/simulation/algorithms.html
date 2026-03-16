@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Pressure</title>
+    <link rel="stylesheet" href="{% static 'simulation/css/templatemo-3d-coverflow.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<!--
+
+TemplateMo 595 3d coverflow
+
+https://templatemo.com/tm-595-3d-coverflow
+
+-->
+<style>
+    .btn1{
+        padding: 20px;
+        border-radius: 20px;
+        font-size: 20px;
+    }
+</style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="{% url 'home' %}" class="logo-container">
+            <div class="logo">
+                <img src="{% static 'simulation/images/logo.png' %}" alt="Logo" style="width: 70px;">
+            </div>
+            <div class="logo-text">Personalized Blood Pressure Control by Machine Learning for Remote Patient Monitoring</div>
+        </a>
+        <nav class="main-menu" id="mainMenu">
+            <a href="{% url 'home' %}" class="menu-item">Home</a>
+            <a href="{% url 'algorithms' %}" class="menu-item active">Algorithms Trained</a>
+            <a href="{% url 'comparison_graph' %}" class="menu-item">Comparison Graphs</a>
+            <a href="{% url 'predict' %}" class="menu-item">Predict</a>
+            <a href="{% url 'index' %}" class="menu-item" id="logoutBtn">Logout</a>
+        </nav>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="coverflow-wrapper">
+            <div class="text-center mb-4">
+  <button id="show-algorithms-btn" class="btn1" >
+    View Applied Algorithms
+  </button>
+</div>
+
+<!-- Hidden section -->
+<div id="algorithms-section" class="container" style="display: none;">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      Applied Algorithms & Effectiveness
+    </div>
+    <ul class="list-group list-group-flush">
+
+      <li class="list-group-item">
+        <strong>1. Tracking Differentiator (TD)</strong>
+        <p class="mb-1">Smooths the target MAP signal to avoid abrupt control changes.</p>
+        <div class="progress">
+          <div class="progress-bar bg-success" style="width: 92%;">92% Accuracy</div>
+        </div>
+      </li>
+
+      <li class="list-group-item">
+        <strong>2. Extended State Observer (ESO)</strong>
+        <p class="mb-1">Estimates hidden system states and compensates for disturbances.</p>
+        <div class="progress">
+          <div class="progress-bar bg-info" style="width: 88%;">88% Accuracy</div>
+        </div>
+      </li>
+
+      <li class="list-group-item">
+        <strong>3. Nonlinear State Error Feedback (NLSEF)</strong>
+        <p class="mb-1">Calculates the infusion rate based on MAP error using a nonlinear law.</p>
+        <div class="progress">
+          <div class="progress-bar bg-warning" style="width: 85%;">85% Accuracy</div>
+        </div>
+      </li>
+
+      <li class="list-group-item">
+        <strong>4. CAPG Agent (Reinforcement Learning)</strong>
+        <p class="mb-1">Learns optimal infusion strategies based on trial and reward signals.</p>
+        <div class="progress">
+          <div class="progress-bar bg-danger" style="width: 93%;">93% Policy Score</div>
+        </div>
+      </li>
+
+    </ul>
+  </div>
+</div>
+
+    </section>
+
+    <section>
+      <div id="algorithms-section2" class="container" style="display: none;">
+        <div class="container mt-5">
+  <h2 class="text-center mb-4">🧩 Confusion Matrices of Applied Algorithms</h2>
+
+  <div class="row g-4">
+
+    <div class="col-md-6">
+      <div class="card">
+        <img src="{% static 'simulation/images/td_confusion.png' %}" class="card-img-top" alt="TD Confusion Matrix">
+        <div class="card-body">
+          <h5 class="card-title">Tracking Differentiator (TD)</h5>
+          <p class="card-text">Used to smooth the control signal input. Helps prevent instability during abrupt transitions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <img src="{% static 'simulation/images/eso_confusion.png' %}" class="card-img-top" alt="ESO Confusion Matrix">
+        <div class="card-body">
+          <h5 class="card-title">Extended State Observer (ESO)</h5>
+          <p class="card-text">Estimates system states and disturbances for more precise control decisions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <img src="{% static 'simulation/images/nlsef_confusion.png' %}" class="card-img-top" alt="NLSEF Confusion Matrix">
+        <div class="card-body">
+          <h5 class="card-title">Nonlinear State Error Feedback (NLSEF)</h5>
+          <p class="card-text">Uses feedback to generate infusion control signals with nonlinear dynamics.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <img src="{% static 'simulation/images/capg_confusion.png' %}" class="card-img-top" alt="CAPG Confusion Matrix">
+        <div class="card-body">
+          <h5 class="card-title">CAPG Agent (Reinforcement Learning)</h5>
+          <p class="card-text">Learns and adapts to deliver optimal infusion rates based on reward signals.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+    </section>
+
+<script src="{% static 'simulation/js/templatemo-3d-coverflow-scripts.js' %}"></script>
+
+<script>
+
+  document.getElementById("show-algorithms-btn").addEventListener("click", function () {
+    const section = document.getElementById("algorithms-section");
+    section.style.display = section.style.display === "none" ? "block" : "none";
+  });
+
+document.getElementById("show-algorithms-btn").addEventListener("click", function () {
+    const section = document.getElementById("algorithms-section2");
+    section.style.display = section.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+        if (confirm("Are you sure you want to logout?")){
+            window.location.href = "{% url 'index' %}"
+        }
+    })
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+</body>
+</html>

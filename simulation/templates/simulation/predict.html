@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict</title>
+    <link rel="stylesheet" href="{% static 'simulation/css/templatemo-3d-coverflow.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<style>
+    .btn1{
+        padding: 20px;
+        border-radius: 20px;
+        font-size: 20px;
+    }
+    body{
+      background-color: #212529;
+    }
+</style>
+</head>
+<body>
+    <header class="header" id="header">
+        <a href="{% url 'index' %}" class="logo-container">
+            <div class="logo">
+                <img src="{% static 'simulation/images/logo.png' %}" alt="Logo" style="width: 70px;">
+            </div>
+            <div class="logo-text">Personalized Blood Pressure Control by Machine Learning for Remote Patient Monitoring</div>
+        </a>
+        <nav class="main-menu" id="mainMenu">
+          <a href="{% url 'home' %}" class="menu-item">Home</a>
+          <a href="{% url 'algorithms' %}" class="menu-item">Algorithms Trained</a>
+          <a href="{% url 'comparison_graph' %}" class="menu-item">Comparison Graphs</a>
+          <a href="{% url 'predict' %}" class="menu-item active">Predict</a>
+          <a href="{% url 'index' %}" class="menu-item">Logout</a>
+      </nav>
+
+        
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="coverflow-wrapper">
+            {% block content %}
+<div class="container mt-5">
+  <h2 style="color: white;">Blood Pressure Control Simulation</h2>
+ <form id="simulateForm">
+  <div class="mb-3">
+    <label for="initialMap" class="form-label" style="color: white;">Initial MAP (mmHg)</label>
+    <input type="number" id="initialMap" name="initial_map" class="form-control" min="1" max="200" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="targetMap" class="form-label" style="color: white;">Target MAP (mmHg)</label>
+    <input type="number" id="targetMap" name="target_map" class="form-control" min="1" max="200" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="simTime" class="form-label" style="color: white;">Simulation Time (seconds)</label>
+    <input type="number" id="simTime" name="sim_time" class="form-control" min="1" max="300" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Run Simulation</button>
+</form>
+<br>
+
+  <a href="/download_csv/" class="btn btn-success mb-3" id="downloadBtn">Download CSV</a><br><br>
+  <div class="mt-4 text-center">
+  <a href="/export_pdf/" class="btn btn-danger" target="_blank">📄 Export PDF Report</a>
+</div>
+
+
+  <div id="plot-section" class="mt-5" style="display:none;">
+    <h4>Simulation Results</h4>
+    <div id="mapPlot" class="mb-4"></div>
+    <div id="infusionPlot" class="mb-4"></div>
+    <div id="errorPlot" class="mb-4"></div>
+  </div>
+</div>
+<div class="card mt-4" id="summary-card" style="display:none;">
+  <div class="card-header bg-primary text-white">Simulation Summary</div>
+  <div class="card-body" id="summary-content">
+    <!-- Filled dynamically -->
+  </div>
+</div>
+
+<div id="plot-section" style="display:none;">
+  <div id="mapPlot" style="height:400px;"></div>
+  <div id="infusionPlot" style="height:400px;"></div>
+  <div id="errorPlot" style="height:400px;"></div>
+</div>
+
+
+{% endblock %}
+        </div>
+    </section>
+
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script src="{% static 'simulation/js/dynamic_plot.js' %}"></script>
+<script>
+
+  document.getElementById("show-algorithms-btn").addEventListener("click", function () {
+    const section = document.getElementById("algorithms-section");
+    section.style.display = section.style.display === "none" ? "block" : "none";
+  });
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+        if (confirm("Are you sure you want to logout?")){
+            window.location.href = "{% url 'index' %}"
+        }
+    })
+</script>
+<script src="{% static 'simulation/js/templatemo-3d-coverflow-scripts.js' %}"></script>
+</body>
+</html>

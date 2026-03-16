@@ -1,0 +1,11 @@
+python 3.9.0
+
+pip install django==4.2.23
+pip install pandas==2.3.1
+pip install numpy==2.0.2
+pip install plotly==6.2.0
+pip install matplotlib==3.9.4
+pip install seaborn==0.13.2
+pip install reportlab==4.4.3
+pip install openpyxl
+pip install streamlit

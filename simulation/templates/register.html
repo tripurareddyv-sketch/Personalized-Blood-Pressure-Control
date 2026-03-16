@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Page</title>
+  <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Body Background and Centering */
+body {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ✅ Navbar Styling */
+.navbar {
+  background-color: #333;
+  padding: 20px 0;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+
+.navbar ul li a:hover {
+  background-color: #fc7304;
+}
+
+/* ✅ Centered Login Form Container */
+.login-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ✅ Login Form Box */
+.login-container {
+  background-color: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  width: 500px;
+  text-align: center;
+  height: 600px;
+}
+
+/* Login Form Content */
+h2 {
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 2em;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  position: relative;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 36px;
+  cursor: pointer;
+  user-select: none;
+}
+
+button {
+  padding: 15px 30px;
+  border: none;
+  background-color: #0072ff;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #005ecc;
+}
+
+#message {
+  margin-top: -500px;
+  font-weight: bold;
+  color: red;
+}
+  </style>
+</head>
+<body>
+  
+  <!-- ✅ Navigation Bar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="{% url 'index' %}">Home</a></li>
+      <li><a href="{% url 'login' %}">Login</a></li>
+      <li><a href="{% url 'register' %}">Registration</a></li>
+    </ul>
+  </nav>
+
+  <!-- ✅ Registration Form Container -->
+  <div class="login-wrapper">
+    <div class="login-container">
+      <h2>Register</h2>
+      <form id="registerForm">
+        <div class="input-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" required />
+        </div>
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required />
+          <span class="toggle-password" onclick="togglePassword('password')">👁</span>
+        </div>
+        <div class="input-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" required />
+          <span class="toggle-password" onclick="togglePassword('confirmPassword')">👁</span>
+        </div>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" style="width: 420px; height: 45px; font-size:15px; margin-bottom: 15px; position: relative; border: 1px solid #ccc;" required />
+        </div>
+        <button type="submit">Register</button>
+        <p id="message"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(fieldId) {
+  const input = document.getElementById(fieldId);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const fullname = document.getElementById('fullname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const confirmPassword = document.getElementById('confirmPassword').value.trim();
+  const message = document.getElementById('message');
+
+  if (!fullname || !email || !username || !password || !confirmPassword) {
+    message.style.color = 'red';
+    message.textContent = 'Please fill out all fields.';
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    message.style.color = 'red';
+    message.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  localStorage.setItem('registeredUsername', username);
+    localStorage.setItem('registeredPassword', password);
+
+    message.style.color = 'green';
+    message.textContent = 'Registration successful! Redirecting to login...';
+
+    setTimeout(() => {
+      window.location.href = "{% url 'login' %}";
+    }, 1500);
+  });
+
+  </script>
+</body>
+</html>
